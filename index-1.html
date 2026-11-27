@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Gestión Escolar</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/flatly/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Para cambiar el color de todo el sitio, modifica estas variables */
+    :root {
+      --vino: #5d0007;
+      --vino-oscuro: #3d0004;
+      --vino-claro: #F7E9EA;
+      --borde: #E5E7EB;
+    }
+
+    /* Encabezado */
+    .site-header { border-bottom: 4px solid var(--vino); }
+    .school-mark {
+      width: 58px; height: 58px; flex-shrink: 0;
+      display: grid; place-items: center;
+      border-radius: 14px; font-size: 1.5rem; font-weight: 800;
+      color: var(--vino); background: var(--vino-claro);
+    }
+    .school-name { color: var(--vino-oscuro); font-weight: 750; }
+
+    /* Pestañas */
+    .nav-tabs {
+      flex-wrap: nowrap; overflow-x: auto; gap: .35rem; padding: .45rem;
+      border: 1px solid var(--borde); border-radius: 14px;
+    }
+    .nav-tabs .nav-item { flex: 1 1 auto; }
+    .nav-tabs .nav-link {
+      width: 100%; border: 0; border-radius: 10px;
+      white-space: nowrap; font-weight: 650; color: #555B63;
+    }
+    .nav-tabs .nav-link:hover { color: var(--vino-oscuro); background: #faf5f6; }
+    .nav-tabs .nav-link.active {
+      color: var(--vino-oscuro); background: var(--vino-claro);
+      box-shadow: inset 0 -3px 0 var(--vino);
+    }
+
+    /* Tarjetas */
+    .card {
+      border: 1px solid var(--borde); border-radius: 16px;
+      overflow: hidden; box-shadow: 0 8px 28px rgba(93, 0, 7, .07);
+    }
+    .card-header { background: #fff; padding: 1.1rem 1.5rem; }
+    .card-header h3 { margin: 0; font-size: 1.2rem; font-weight: 750; color: var(--vino-oscuro); }
+    .card-body { padding: clamp(1.2rem, 3vw, 2rem); }
+
+    /* Formularios y botones */
+    .form-label { font-weight: 650; }
+    .form-control, .form-select { border-radius: 9px; }
+    .form-control:focus, .form-select:focus {
+      border-color: var(--vino); box-shadow: 0 0 0 .2rem rgba(93, 0, 7, .12);
+    }
+    .form-check-input:checked { background-color: var(--vino); border-color: var(--vino); }
+    .btn-primary {
+      --bs-btn-bg: var(--vino); --bs-btn-border-color: var(--vino);
+      --bs-btn-hover-bg: var(--vino-oscuro); --bs-btn-hover-border-color: var(--vino-oscuro);
+      --bs-btn-active-bg: var(--vino-oscuro); --bs-btn-active-border-color: var(--vino-oscuro);
+      padding: .65rem 1.1rem; border-radius: 9px; font-weight: 700;
+    }
+
+    @media (max-width: 575.98px) { .institucion { display: none; } }
+  </style>
+</head>
+
+<body>
+
+  <!-- Encabezado -->
+  <header class="site-header">
+    <div class="container d-flex align-items-center gap-3 py-4">
+      <div class="school-mark">GE</div>
+      <div>
+        <h1 class="school-name h2 mb-1">Sistema de Gestión Escolar</h1>
+        <p class="text-secondary mb-0">Administración y seguimiento de la comunidad estudiantil</p>
+      </div>
+      <div class="institucion ms-auto text-end small fw-semibold" style="color: var(--vino)">
+        Nombre o logotipo<br>de la escuela
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Bienvenida -->
+    <section class="py-4">
+      <h2 class="h4 fw-bold" style="color: var(--vino-oscuro)">Bienvenido a la comunidad escolar</h2>
+      <p class="text-secondary mb-0">Selecciona una sección para continuar con tu trámite.</p>
+    </section>
+
+    <!-- Pestañas -->
+    <ul class="nav nav-tabs" role="tablist">
+      <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#registro" type="button">Registro</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#login" type="button">Inicio de sesión</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#contacto" type="button">Contacto</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#perfil" type="button">Perfil</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#promedio" type="button">Promedio de los alumnos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#avisos" type="button">Avisos</button></li>
+      <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#info-personal" type="button">Información personal</button></li>
+    </ul>
+
+    <div class="tab-content py-4">
+
+      <!-- REGISTRO -->
+      <section class="tab-pane fade show active" id="registro">
+        <div class="row justify-content-center"><div class="col-md-9 col-lg-7">
+          <div class="card">
+            <div class="card-header"><h3>Registro de usuario</h3></div>
+            <div class="card-body">
+              <form data-msg="Datos válidos, pero el registro no se guarda: falta conectar un servidor.">
+                <div class="mb-3">
+                  <label class="form-label" for="reg-nombre">Nombre completo</label>
+                  <input class="form-control solo-letras" id="reg-nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" placeholder="Ej. Andrés Rodríguez" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="reg-correo">Correo electrónico</label>
+                  <input type="email" class="form-control" id="reg-correo" placeholder="correo@ejemplo.com" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="reg-password">Contraseña</label>
+                  <input type="password" class="form-control" id="reg-password" minlength="8" required>
+                  <div class="form-text">Debe contener al menos 8 caracteres.</div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="reg-rol">Rol</label>
+                  <select class="form-select" id="reg-rol" required>
+                    <option value="" selected disabled>Selecciona un rol</option>
+                    <option>Alumno</option>
+                    <option>Padre/Tutor</option>
+                    <option>Profesor</option>
+                    <option>Prefecto</option>
+                    <option>Administrativo</option>
+                    <option>Director</option>
+                  </select>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="reg-nacimiento">Fecha de nacimiento</label>
+                  <input type="date" class="form-control" id="reg-nacimiento" required>
+                </div>
+                <div class="mb-4 form-check">
+                  <input type="checkbox" class="form-check-input" id="reg-terminos" required>
+                  <label class="form-check-label" for="reg-terminos">Acepto los términos y condiciones</label>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Registrarse</button></div>
+                <div class="alert d-none"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- INICIO DE SESIÓN -->
+      <section class="tab-pane fade" id="login">
+        <div class="row justify-content-center"><div class="col-md-7 col-lg-5">
+          <div class="card">
+            <div class="card-header"><h3>Iniciar sesión</h3></div>
+            <div class="card-body">
+              <form data-msg="Datos válidos, pero el inicio de sesión requiere un servicio de autenticación.">
+                <div class="mb-3">
+                  <label class="form-label" for="login-usuario">Nombre de usuario</label>
+                  <input class="form-control" id="login-usuario" placeholder="Nombre de usuario" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="login-password">Contraseña</label>
+                  <input type="password" class="form-control" id="login-password" required>
+                </div>
+                <div class="mb-4 form-check">
+                  <input type="checkbox" class="form-check-input" id="login-recordar">
+                  <label class="form-check-label" for="login-recordar">Recordarme</label>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Iniciar sesión</button></div>
+                <div class="alert d-none"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section class="tab-pane fade" id="contacto">
+        <div class="row justify-content-center"><div class="col-md-9 col-lg-7">
+          <div class="card">
+            <div class="card-header"><h3>Contacto escolar</h3></div>
+            <div class="card-body">
+              <form data-msg="Mensaje completo, pero no se envió: falta configurar un servidor o servicio de correo.">
+                <div class="mb-3">
+                  <label class="form-label" for="con-nombre">Nombre</label>
+                  <input class="form-control solo-letras" id="con-nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="con-correo">Correo electrónico</label>
+                  <input type="email" class="form-control" id="con-correo" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="con-motivo">Motivo del mensaje</label>
+                  <select class="form-select" id="con-motivo" required>
+                    <option value="" selected disabled>Selecciona un motivo</option>
+                    <option>Duda académica</option>
+                    <option>Reporte de pago</option>
+                    <option>Queja</option>
+                    <option>Otro</option>
+                  </select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label" for="con-mensaje">Mensaje</label>
+                  <textarea class="form-control" id="con-mensaje" rows="4" required></textarea>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Enviar mensaje</button></div>
+                <div class="alert d-none"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- PERFIL -->
+      <section class="tab-pane fade" id="perfil">
+        <div class="row justify-content-center"><div class="col-md-9 col-lg-7">
+          <div class="card">
+            <div class="card-header"><h3>Perfil de usuario</h3></div>
+            <div class="card-body">
+              <form data-msg="Datos válidos, pero los cambios no se guardaron: falta conectar una base de datos.">
+                <div class="mb-3">
+                  <label class="form-label" for="perfil-nombre">Nombre completo</label>
+                  <input class="form-control solo-letras" id="perfil-nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="perfil-correo">Correo electrónico</label>
+                  <input type="email" class="form-control" id="perfil-correo" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="perfil-telefono">Teléfono</label>
+                  <input type="tel" class="form-control" id="perfil-telefono" placeholder="Ej. 2461234567"
+                         pattern="[0-9]{10}" title="Escribe 10 dígitos" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="perfil-nacimiento">Fecha de nacimiento</label>
+                  <input type="date" class="form-control" id="perfil-nacimiento" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="perfil-rol">Rol</label>
+                  <select class="form-select" id="perfil-rol" disabled><option>Alumno</option></select>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label d-block">¿Deseas recibir notificaciones por correo?</label>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="notif" id="notif-si" required>
+                    <label class="form-check-label" for="notif-si">Sí</label>
+                  </div>
+                  <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="notif" id="notif-no">
+                    <label class="form-check-label" for="notif-no">No</label>
+                  </div>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Guardar cambios</button></div>
+                <div class="alert d-none"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- PROMEDIO -->
+      <section class="tab-pane fade" id="promedio">
+        <div class="row justify-content-center"><div class="col-md-9 col-lg-7">
+          <div class="card">
+            <div class="card-header"><h3>Promedio del estudiante</h3></div>
+            <div class="card-body">
+              <form id="promedio-form">
+                <div class="mb-3">
+                  <label class="form-label" for="nombre">Nombre del estudiante</label>
+                  <input class="form-control solo-letras" id="nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" placeholder="Ej. Luis Angel Rodriguez" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="cal1">Calificación de la Materia 1</label>
+                  <input inputmode="numeric" maxlength="2" class="form-control cal" id="cal1" pattern="10|[0-9]" title="Escribe un número entero del 0 al 10" placeholder="0 - 10" required>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="cal2">Calificación de la Materia 2</label>
+                  <input inputmode="numeric" maxlength="2" class="form-control cal" id="cal2" pattern="10|[0-9]" title="Escribe un número entero del 0 al 10" placeholder="0 - 10" required>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label" for="cal3">Calificación de la Materia 3</label>
+                  <input inputmode="numeric" maxlength="2" class="form-control cal" id="cal3" pattern="10|[0-9]" title="Escribe un número entero del 0 al 10" placeholder="0 - 10" required>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Calcular promedio</button></div>
+                <div class="alert d-none" id="resultado"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- AVISOS -->
+      <section class="tab-pane fade" id="avisos">
+        <div class="row justify-content-center"><div class="col-md-10 col-lg-8">
+          <div class="card mb-4">
+            <div class="card-header"><h3>Publicar aviso</h3></div>
+            <div class="card-body">
+              <form id="avisos-form">
+                <div class="mb-3">
+                  <label class="form-label" for="aviso-titulo">Título del aviso</label>
+                  <input class="form-control" id="aviso-titulo" placeholder="Ej. Suspensión de clases" required>
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label" for="aviso-tipo">Tipo de aviso</label>
+                    <select class="form-select" id="aviso-tipo">
+                      <option value="info">Informativo</option>
+                      <option value="warning">Importante</option>
+                      <option value="danger">Urgente</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label" for="aviso-destino">Dirigido a</label>
+                    <select class="form-select" id="aviso-destino">
+                      <option>Todos</option>
+                      <option>Alumnos</option>
+                      <option>Padres/Tutores</option>
+                      <option>Profesores</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-4">
+                  <label class="form-label" for="aviso-mensaje">Mensaje</label>
+                  <textarea class="form-control" id="aviso-mensaje" rows="3" required></textarea>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Publicar aviso</button></div>
+              </form>
+            </div>
+          </div>
+
+          <h3 class="h5 fw-bold mb-3" style="color: var(--vino-oscuro)">Avisos publicados</h3>
+          <div id="lista-avisos"></div>
+        </div></div>
+      </section>
+
+      <!-- INFORMACIÓN PERSONAL -->
+      <section class="tab-pane fade" id="info-personal">
+        <div class="row justify-content-center"><div class="col-md-10 col-lg-8">
+          <div class="card">
+            <div class="card-header"><h3>Información personal del alumno</h3></div>
+            <div class="card-body">
+              <form id="info-form">
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label" for="ip-nombre">Nombre completo</label>
+                    <input class="form-control solo-letras" id="ip-nombre" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" required>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-label" for="ip-control">Número de control</label>
+                    <input class="form-control" id="ip-control" required>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-label" for="ip-grupo">Grupo</label>
+                    <input class="form-control" id="ip-grupo" placeholder="Ej. 3A" required>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="ip-domicilio">Domicilio</label>
+                  <input class="form-control" id="ip-domicilio" placeholder="Calle, número, colonia, municipio" required>
+                </div>
+                <div class="row">
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label" for="ip-telefono">Teléfono</label>
+                    <input type="tel" class="form-control" id="ip-telefono" placeholder="Ej. 2461234567"
+                           pattern="[0-9]{10}" title="Escribe 10 dígitos" required>
+                  </div>
+                  <div class="col-md-6 mb-3">
+                    <label class="form-label" for="ip-correo">Correo electrónico</label>
+                    <input type="email" class="form-control" id="ip-correo" placeholder="correo@ejemplo.com" required>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-md-5 mb-3">
+                    <label class="form-label" for="ip-emergencia">Contacto de emergencia</label>
+                    <input class="form-control solo-letras" id="ip-emergencia" pattern="[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]*" title="Solo letras y espacios, sin números" placeholder="Nombre completo" required>
+                  </div>
+                  <div class="col-md-4 mb-3">
+                    <label class="form-label" for="ip-emergencia-tel">Teléfono de emergencia</label>
+                    <input type="tel" class="form-control" id="ip-emergencia-tel"
+                           pattern="[0-9]{10}" title="Escribe 10 dígitos" required>
+                  </div>
+                  <div class="col-md-3 mb-3">
+                    <label class="form-label" for="ip-parentesco">Parentesco</label>
+                    <select class="form-select" id="ip-parentesco" required>
+                      <option value="" selected disabled>Selecciona</option>
+                      <option>Madre</option>
+                      <option>Padre</option>
+                      <option>Tutor</option>
+                      <option>Otro</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="mb-3">
+                  <label class="form-label" for="ip-notas">Observaciones (opcional)</label>
+                  <textarea class="form-control" id="ip-notas" rows="2" placeholder="Alergias u otra información que la escuela deba conocer"></textarea>
+                </div>
+                <div class="mb-4 form-check">
+                  <input type="checkbox" class="form-check-input" id="ip-confirmo" required>
+                  <label class="form-check-label" for="ip-confirmo">Confirmo que mi información es correcta</label>
+                </div>
+                <div class="d-grid"><button class="btn btn-primary">Guardar información</button></div>
+                <div class="alert d-none" id="ip-resultado"></div>
+              </form>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="text-center text-secondary small py-3 border-top">
+    Sistema de Gestión Escolar · Interfaz académica de demostración
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const $ = (id) => document.getElementById(id);
+
+    // Evita que un texto escrito por el usuario se interprete como HTML
+    const esc = (t) => t.replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+
+    // Muestra un mensaje en un cuadro de alerta (tipo: success, danger, info...)
+    function mostrar(caja, html, tipo) {
+      caja.className = "alert mt-3 alert-" + tipo;
+      caja.innerHTML = html;
+    }
+
+    //Pestaña de funcion de los FORMULARIOS
+    // El navegador valida los campos "required" antes de llegar aquí.
+    const acciones = {
+      "promedio-form": calcularPromedio,
+      "avisos-form": publicarAviso,
+      "info-form": guardarInfo
+    };
+
+    document.querySelectorAll("form").forEach((form) => {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (acciones[form.id]) {
+          acciones[form.id]();
+        } else {
+          // Registro, login, contacto y perfil: solo demostración
+          mostrar(form.querySelector(".alert"), form.dataset.msg, "info");
+        }
+      });
+
+      // Al escribir de nuevo, se oculta el mensaje anterior
+      form.addEventListener("input", () => {
+        const caja = form.querySelector(".alert");
+        if (caja) caja.classList.add("d-none");
+      });
+    });
+
+    // RESTRICCIONES AL MOMENTO DE ESCRIBIR
+    // Nombres: solo letras como son con acentos y ñ y espacios
+    document.querySelectorAll(".solo-letras").forEach((campo) => {
+      campo.addEventListener("input", () => {
+        campo.value = campo.value.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]/g, "");
+      });
+    });
+
+    // Calificaciones: solo dígitos (sin punto, letras ni signos)
+    document.querySelectorAll(".cal").forEach((campo) => {
+      campo.addEventListener("input", () => {
+        campo.value = campo.value.replace(/\D/g, "");
+      });
+    });
+
+    // Pestaña de funcion del PROMEDIO
+    const CALIFICACION_MINIMA = 6;
+
+    function calcularPromedio() {
+      const notas = [...document.querySelectorAll(".cal")].map((c) => parseFloat(c.value));
+      const promedio = notas.reduce((suma, n) => suma + n, 0) / notas.length;
+
+      let estado, tipo;
+      if (promedio >= CALIFICACION_MINIMA) {
+        estado = "APROBADO";
+        tipo = "success";
+      } else {
+        estado = "REPROBADO";
+        tipo = "danger";
+      }
+
+      mostrar($("resultado"),
+        `<strong>Estudiante:</strong> ${esc($("nombre").value.trim())}<br>
+         <strong>Promedio:</strong> ${promedio.toFixed(2)}<br>
+         <strong>Resultado:</strong> ${estado}`, tipo);
+    }
+
+    // Pestaña de funcion de los AVISOS
+    let avisos = [];
+    try { avisos = JSON.parse(localStorage.getItem("avisos")) || []; } catch (e) {}
+
+    function guardarAvisos() {
+      try { localStorage.setItem("avisos", JSON.stringify(avisos)); } catch (e) {}
+    }
+
+    function mostrarAvisos() {
+      if (avisos.length === 0) {
+        $("lista-avisos").innerHTML = '<div class="alert alert-light border">Todavía no hay avisos publicados.</div>';
+        return;
+      }
+      $("lista-avisos").innerHTML = avisos.map((a, i) => `
+        <div class="alert alert-${a.tipo} d-flex justify-content-between">
+          <div>
+            <h5 class="alert-heading mb-1">${esc(a.titulo)}</h5>
+            <p class="mb-1">${esc(a.mensaje)}</p>
+            <small>Para: ${a.destino} | ${a.fecha}</small>
+          </div>
+          <button type="button" class="btn-close" aria-label="Eliminar aviso" onclick="eliminarAviso(${i})"></button>
+        </div>`).join("");
+    }
+
+    function publicarAviso() {
+      avisos.unshift({
+        titulo: $("aviso-titulo").value.trim(),
+        mensaje: $("aviso-mensaje").value.trim(),
+        tipo: $("aviso-tipo").value,
+        destino: $("aviso-destino").value,
+        fecha: new Date().toLocaleString("es-MX")
+      });
+      guardarAvisos();
+      mostrarAvisos();
+      $("avisos-form").reset();
+    }
+
+    function eliminarAviso(i) {
+      avisos.splice(i, 1);
+      guardarAvisos();
+      mostrarAvisos();
+    }
+
+    mostrarAvisos();
+
+    // Pestaña de funcion de INFORMACIÓN PERSONAL
+    function guardarInfo() {
+      const v = (id) => esc($(id).value.trim());
+
+      mostrar($("ip-resultado"),
+        `<h5 class="alert-heading">Información guardada</h5>
+         <strong>Alumno:</strong> ${v("ip-nombre")} (${v("ip-control")})<br>
+         <strong>Grupo:</strong> ${v("ip-grupo")}<br>
+         <strong>Contacto:</strong> ${v("ip-telefono")} | ${v("ip-correo")}<br>
+         <strong>Emergencia:</strong> ${v("ip-emergencia")} (${v("ip-parentesco")}) - ${v("ip-emergencia-tel")}`,
+        "success");
+    }
+  </script>
+
+</body>
+</html>
